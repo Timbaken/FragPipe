@@ -184,6 +184,10 @@ public class CmdPercolator extends CmdBase {
         if (writeSubMzml) { // This is the first-pass and there will be a second-pass. Let Percolator save the weights for the second-pass.
           cmdPp.add("--weights");
           cmdPp.add(basename + "_percolator.weights");
+        } else if (!cmdPp.contains("--weights")) {
+          // XAI fork: always save the learned weights, one file per pin, so runs on several files don't overwrite each other.
+          cmdPp.add("--weights");
+          cmdPp.add(basename + "_percolator_weights.txt");
         }
 
         if (inputLcmsFile.getPath().getFileName().toString().endsWith("_sub.mzML")) { // It is likely to be the sub mzML file from the first-pass. Find the weights file.
